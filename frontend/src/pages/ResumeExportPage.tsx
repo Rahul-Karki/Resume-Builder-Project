@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
-import { ResumeRenderer } from "@/templates/ResumeRenderer";
+import { PaginatedResumePreview } from "@/components/builder/PaginatedResumePreview";
 import { api } from "@/services/api";
 import type { ResumeDocument } from "@/types/resume-types";
-import { A4_WIDTH_PX, A4_HEIGHT_PX } from "@/utils/resumePagination";
+import { A4_WIDTH_PX } from "@/utils/resumePagination";
 
 const ResumeExportPage = () => {
   const { jobId } = useParams<{ jobId: string }>();
@@ -49,9 +49,8 @@ const ResumeExportPage = () => {
         id="resume-export-root"
         style={{
           width: `${A4_WIDTH_PX}px`,
-          background: "#ffffff",
-          minHeight: `${A4_HEIGHT_PX}px`,
           margin: "0 auto",
+          padding: "24px 0",
           overflow: "visible",
         }}
       >
@@ -69,10 +68,10 @@ const ResumeExportPage = () => {
           }
           @media print {
             body { margin: 0; padding: 0; background: #fff; }
-            #resume-export-root { min-height: auto; box-shadow: none; margin: 0; }
+            #resume-export-root { padding: 0; box-shadow: none; margin: 0; }
           }
         `}</style>
-        <ResumeRenderer resume={resume} />
+        <PaginatedResumePreview resume={resume} scale={1} />
       </div>
     </div>
   );
