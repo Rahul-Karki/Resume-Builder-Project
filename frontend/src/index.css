@@ -297,6 +297,19 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes app-loading-wave {
+  0%, 100% { opacity: 0.5; transform: scaleY(0.58); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [aria-label="Loading"] > div {
+    animation: none !important;
+    opacity: 0.9 !important;
+    transform: none !important;
+  }
+}
+
 /* ── Skeleton / Shimmer animations ──────────────────────────────────────── */
 
 @keyframes skeleton-pulse {

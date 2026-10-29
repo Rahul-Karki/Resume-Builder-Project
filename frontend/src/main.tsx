@@ -17,13 +17,28 @@ logger.logUserAction("app_start", { url: location.href })
 function AppLoading() {
   return (
     <div style={{display:"flex",minHeight:"100vh",alignItems:"center",justifyContent:"center",background:"#09090b"}}>
-        <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:16}}>
-          <div style={{display:"flex",gap:4}}>
+        <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:18}}>
+          <div
+            aria-label="Loading"
+            role="status"
+            style={{display:"flex",height:48,alignItems:"center",gap:5}}
+          >
             {[0,0.15,0.3,0.45,0.6].map((d,i) => (
-              <div key={i} style={{height:48,width:8,borderRadius:4,background:"#27272a",animation:"skeleton-pulse 1.5s ease-in-out infinite",animationDelay:`${d}s`}} />
+              <div
+                key={i}
+                style={{
+                  height:32,
+                  width:6,
+                  borderRadius:999,
+                  background:"#c8f55a",
+                  boxShadow:"0 0 12px rgba(200, 245, 90, 0.22)",
+                  animation:"app-loading-wave 1.15s ease-in-out infinite",
+                  animationDelay:`${d}s`,
+                }}
+              />
             ))}
           </div>
-          <p style={{color:"#52525b",fontSize:13,margin:0}}>Waking up server, one moment...</p>
+          <p style={{color:"#a1a1aa",fontSize:13,letterSpacing:"0.01em",margin:0}}>Waking up server, one moment...</p>
         </div>
     </div>
   )
