@@ -174,7 +174,11 @@ export function PaginatedResumePreview({
                   style={{
                     position: "relative",
                     top: -offset,
-                    height: "100%",
+                    // Keep the template's natural content height here. Giving this
+                    // wrapper the slice height changes how templates with
+                    // `height: 100%` resolve, which makes the editor layout differ
+                    // from the preview/export renderer.
+                    width: "100%",
                   }}
                 >
                   <ResumeRenderer resume={resume} />
