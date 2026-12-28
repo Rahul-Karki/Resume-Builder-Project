@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ResumeDocument } from "@/types/resume-types";
 import { TEMPLATES } from "@/utils/templateMapping";
 import { relativeTime } from "@/utils/relativeTime";
-import { ResumeRenderer } from "@/templates/ResumeRenderer";
+import { PaginatedResumePreview } from "@/components/builder/PaginatedResumePreview";
+import { A4_WIDTH_PX } from "@/utils/resumePagination";
 import { calculateCompletionScore } from "@/hooks/useMyResume";
 import { useViewport } from "@/hooks/useViewport";
 
@@ -131,25 +132,10 @@ export function PreviewModal({ resume,onClose,onEdit }: {resume:ResumeDocument;o
           style={{flex:1,overflow:"auto",background:"#050505",display:"flex",alignItems:"flex-start",justifyContent:"center",padding:isMobile?"12px":"32px"}}
         >
           <div style={{
-            width: 794 * effectiveScale,
-            height: 1123 * effectiveScale,
-            minHeight: 1123 * effectiveScale,
-            borderRadius:8,
-            overflow:"hidden",
-            boxShadow:"0 32px 80px rgba(0,0,0,0.8)",
-            background:resume.style.backgroundColor,
-            transition:"width 0.2s, height 0.2s",
+            width: A4_WIDTH_PX * effectiveScale,
+            transition:"width 0.2s",
           }}>
-            <div style={{
-              width:"794px",
-              height:"1123px",
-              minHeight:"1123px",
-              background:resume.style.backgroundColor,
-              transform:`scale(${effectiveScale})`,
-              transformOrigin:"top left",
-            }}>
-              <ResumeRenderer resume={resume} />
-            </div>
+            <PaginatedResumePreview resume={resume} scale={effectiveScale} />
           </div>
         </div>
       </div>
