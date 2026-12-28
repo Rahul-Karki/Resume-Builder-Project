@@ -64,6 +64,7 @@ jobs:
         JWT_ACCESS_SECRET: test-access-secret
         JWT_REFRESH_SECRET: test-refresh-secret
         FRONTEND_URL: http://localhost:5173
+        GOOGLE_CLIENT_ID: test-google-client-id
       run: npm test
     - name: Run Vitest Unit Tests with Coverage
       env:
@@ -123,6 +124,9 @@ jobs:
         cache: 'npm'
         cache-dependency-path: './frontend/package-lock.json'
     - run: npm ci
+    - name: Install backend dependencies for E2E
+      working-directory: ./Backend
+      run: npm ci
     - name: Build backend for E2E
       working-directory: ./Backend
       run: npm run build
@@ -136,7 +140,15 @@ jobs:
         JWT_ACCESS_SECRET: e2e-access-secret
         JWT_REFRESH_SECRET: e2e-refresh-secret
         FRONTEND_URL: http://localhost:5173
+        GOOGLE_CLIENT_ID: test-google-client-id
       run: node dist/Backend/src/server.js &
+    - name: Wait for backend health check
+      run: |
+        for i in {1..60}; do
+          curl --fail --silent http://localhost:5000/health && exit 0
+          sleep 1
+        done
+        exit 1
     - name: Run Playwright E2E tests
       env:
         CI: true

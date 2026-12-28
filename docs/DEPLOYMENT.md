@@ -39,9 +39,9 @@ JWT_REFRESH_SECRET=<64 hex chars>
 GOOGLE_CLIENT_ID=<your-google-client-id>
 
 # Email (choose one provider)
-EMAIL_PROVIDER=brevo
-BREVO_API_KEY=<your-brevo-api-key>
-BREVO_FROM=noreply@yourdomain.com
+EMAIL_PROVIDER=sendgrid
+SENDGRID_API_KEY=<your-sendgrid-api-key>
+EMAIL_FROM=noreply@yourdomain.com
 
 # AI (at least one provider)
 AI_PROVIDER=gemini
@@ -264,9 +264,9 @@ REDIS_URL=redis://redis:6379/0
 USE_MEMORY_ONLY_CACHE=false
 
 # Email
-EMAIL_PROVIDER=brevo
-BREVO_API_KEY=<key>
-BREVO_FROM=noreply@yourdomain.com
+EMAIL_PROVIDER=sendgrid
+SENDGRID_API_KEY=<key>
+EMAIL_FROM=noreply@yourdomain.com
 
 # AI (at least one)
 AI_PROVIDER=gemini

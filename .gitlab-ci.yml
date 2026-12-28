@@ -361,10 +361,13 @@ deploy-staging:
   needs: [docker-backend, docker-frontend]
   script:
     - |
-      ssh -o StrictHostKeyChecking=no ${STAGING_HOST} "
+      # Stream the short-lived CI registry token to docker login on the target;
+      # the host otherwise cannot pull the private images built in this pipeline.
+      printf '%s\n' "$CI_REGISTRY_PASSWORD" | ssh -o StrictHostKeyChecking=no ${STAGING_HOST} "
+        docker login ${CI_REGISTRY} -u ${CI_REGISTRY_USER} --password-stdin &&
         cd /opt/resume-builder &&
-        docker compose -f docker-compose.prod.yml pull &&
-        TAG=${TAG} docker compose -f docker-compose.prod.yml up -d --remove-orphans &&
+        BACKEND_IMAGE=${REGISTRY}/backend FRONTEND_IMAGE=${REGISTRY}/frontend TAG=${TAG} docker compose -f docker-compose.prod.yml pull &&
+        BACKEND_IMAGE=${REGISTRY}/backend FRONTEND_IMAGE=${REGISTRY}/frontend TAG=${TAG} docker compose -f docker-compose.prod.yml up -d --remove-orphans &&
         docker image prune -f
       "
   environment:
@@ -393,10 +396,13 @@ deploy-production:
   needs: [docker-backend, docker-frontend]
   script:
     - |
-      ssh -o StrictHostKeyChecking=no ${PRODUCTION_HOST} "
+      # Stream the short-lived CI registry token to docker login on the target;
+      # the host otherwise cannot pull the private images built in this pipeline.
+      printf '%s\n' "$CI_REGISTRY_PASSWORD" | ssh -o StrictHostKeyChecking=no ${PRODUCTION_HOST} "
+        docker login ${CI_REGISTRY} -u ${CI_REGISTRY_USER} --password-stdin &&
         cd /opt/resume-builder &&
-        docker compose -f docker-compose.prod.yml pull &&
-        TAG=${TAG} docker compose -f docker-compose.prod.yml up -d --remove-orphans &&
+        BACKEND_IMAGE=${REGISTRY}/backend FRONTEND_IMAGE=${REGISTRY}/frontend TAG=${TAG} docker compose -f docker-compose.prod.yml pull &&
+        BACKEND_IMAGE=${REGISTRY}/backend FRONTEND_IMAGE=${REGISTRY}/frontend TAG=${TAG} docker compose -f docker-compose.prod.yml up -d --remove-orphans &&
         docker image prune -f
       "
   environment:

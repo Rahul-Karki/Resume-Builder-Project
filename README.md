@@ -534,9 +534,10 @@ OPENAI_MODEL=gpt-4.1-mini
 GEMINI_API_KEY=your_gemini_api_key
 GEMINI_MODEL=gemini-2.0-flash
 
-# ─── Email (Resend) ──────────────────────
-RESEND_API_KEY=re_...
-RESEND_FROM=noreply@example.com
+# ─── Email (SendGrid) ────────────────────
+EMAIL_PROVIDER=sendgrid
+SENDGRID_API_KEY=SG_...
+EMAIL_FROM=noreply@example.com
 
 # ─── Observability ──────────────────────
 ENABLE_METRICS=true

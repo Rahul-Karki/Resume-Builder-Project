@@ -22,9 +22,11 @@ services:
         sync: false
       - key: JWT_REFRESH_SECRET
         sync: false
-      - key: RESEND_API_KEY
+      - key: EMAIL_PROVIDER
+        value: sendgrid
+      - key: SENDGRID_API_KEY
         sync: false
-      - key: RESEND_FROM
+      - key: EMAIL_FROM
         sync: false
       - key: GOOGLE_CLIENT_ID
         sync: false
