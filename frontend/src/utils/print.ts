@@ -176,12 +176,17 @@ export async function printResume(selector = ".resume-preview", resume?: unknown
         width: ${A4_W_PX}px !important;
         max-width: ${A4_W_PX}px !important;
       }
+      .__print-clone [data-preview-scale] {
+        height: ${A4_H_PX - 16}px !important;
+        overflow: hidden !important;
+      }
 
       /* KEEP the translateY transform on data-page-slice - it's essential for showing only one page's content */
       /* Height is set by inline style per page (A4_H_PX for page 1, reduced for subsequent pages with spacer) */
       .__print-clone [data-page-slice] {
         overflow: hidden !important;
         width: ${A4_W_PX}px !important;
+        transform: none !important;
       }
 
       /* Page containers — each rendered page prints on its own sheet */

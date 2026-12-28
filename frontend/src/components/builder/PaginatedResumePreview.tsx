@@ -127,10 +127,16 @@ export function PaginatedResumePreview({
         const nextOffset = isLastPage
           ? offset + EFFECTIVE_PAGE_HEIGHT
           : pageOffsets[index + 1];
-        const sliceHeight = nextOffset - offset;
-        const pageContentHeight = Math.min(EFFECTIVE_PAGE_HEIGHT, sliceHeight);
-        const totalPageHeight = pageContentHeight + TOTAL_VERTICAL_PADDING_PX;
-        const scaledContentHeight = totalPageHeight * scale;
+        // A page break may be chosen before the physical bottom of the page to
+        // keep a heading or entry together. Keep the sheet itself at A4 height
+        // and only clip the rendered slice at that break. This leaves a natural
+        // styled blank area instead of shrinking the first page and making the
+        // continuation appear to be cut off.
+        const sliceHeight = Math.min(
+          EFFECTIVE_PAGE_HEIGHT,
+          Math.max(0, nextOffset - offset),
+        );
+        const scaledPageHeight = A4_HEIGHT_PX * scale;
 
         return (
           <ResumePage
@@ -139,7 +145,7 @@ export function PaginatedResumePreview({
             backgroundColor={resume.style.backgroundColor}
             style={{
               width: `${scaledWidth}px`,
-              height: `${scaledContentHeight}px`,
+              height: `${scaledPageHeight}px`,
               padding: 0,
               display: "block",
             }}
@@ -154,11 +160,13 @@ export function PaginatedResumePreview({
             <div
               data-preview-scale="true"
               style={{
-                width: A4_WIDTH_PX,
-                height: pageContentHeight,
-                transform: `scale(${scale})`,
-                transformOrigin: "top left",
+                // CSS transforms do not affect document flow. Give this viewport
+                // its scaled dimensions and scale the slice itself so the bottom
+                // spacer and every following A4 page retain their true position.
+                width: `${A4_WIDTH_PX * scale}px`,
+                height: `${EFFECTIVE_PAGE_HEIGHT * scale}px`,
                 position: "relative",
+                overflow: "hidden",
               }}
             >
               <div
@@ -166,8 +174,10 @@ export function PaginatedResumePreview({
                 data-page-index={index}
                 style={{
                   width: A4_WIDTH_PX,
-                  height: pageContentHeight,
+                  height: sliceHeight,
                   overflow: "hidden",
+                  transform: `scale(${scale})`,
+                  transformOrigin: "top left",
                 }}
               >
                 <div
@@ -214,6 +224,13 @@ export function PaginatedResumePreview({
           [data-resume-page]:last-child {
             page-break-after: auto !important;
             break-after: auto !important;
+          }
+          [data-preview-scale] {
+            width: ${A4_WIDTH_PX}px !important;
+            height: ${EFFECTIVE_PAGE_HEIGHT}px !important;
+          }
+          [data-page-slice] {
+            transform: none !important;
           }
           /* Allow page breaks between repeatable entries but NOT inside
              indivisible units like list-items, paragraphs, or sections. */

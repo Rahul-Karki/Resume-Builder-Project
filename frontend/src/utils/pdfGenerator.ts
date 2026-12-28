@@ -252,6 +252,10 @@ export async function downloadPdfFromPreview(selector: string): Promise<void> {
     // or overflow clips (which would otherwise produce a tiny, collapsed image
     // on mobile where scale ≈ 0.45).
     const clone = sliceEl.cloneNode(true) as HTMLElement;
+    // In the on-screen preview, each slice is scaled to fit the editor pane.
+    // Capture its original A4 layout for a crisp, correctly sized PDF page.
+    clone.style.transform = "none";
+    clone.style.transformOrigin = "top left";
 
     const tempBox = document.createElement('div');
     tempBox.style.position = 'fixed';
